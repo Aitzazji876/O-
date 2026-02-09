@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AItzaz Hacker – Ethical Hacking & Coding AI Platform</title>
+    <meta name="theme-color" content="#00ff41">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #000 0%, #001100 50%, #000 100%);
+            color: #00ff41;
+            font-family: 'Courier New', monospace;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Matrix Rain Effect */
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            opacity: 0.3;
+        }
+
+        .header {
+            position: relative;
+            z-index: 10;
+            padding: 20px;
+            text-align: center;
+            background: rgba(0, 20, 0, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid #00ff41;
+        }
+
+        .logo {
+            font-size: 3rem;
+            background: linear-gradient(45deg, #00ff41, #00ccff, #ff00ff, #00ff41);
+            background-size: 300% 300%;
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: rainbow 4s ease infinite;
+            text-shadow: 0 0 30px #00ff41;
+            margin-bottom: 10px;
+        }
+
+        @keyframes rainbow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.8;
+        }
+
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .ai-chat {
+            background: rgba(0, 20, 0, 0.9);
+            border: 2px solid #00ff41;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 0 50px rgba(0, 255, 65, 0.3);
+            backdrop-filter: blur(15px);
+        }
+
+        .chat-messages {
+            height: 400px;
+            overflow-y: auto;
+            background: #000;
+            border: 1px solid #00ff41;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            font-family: 'Courier New', monospace;
+            line-height: 1.6;
+        }
+
+        .message {
+            margin-bottom: 15px;
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        .user-message {
+            background: rgba(0, 255, 65, 0.2);
+            text-align: right;
+            border-right: 3px solid #00ff41;
+        }
+
+        .ai-message {
+            background: rgba(0, 204, 255, 0.1);
+            border-left: 3px solid #00ccff;
+        }
+
+        .chat-input-container {
+            display: flex;
+            gap: 10px;
+        }
+
+        #chat-input {
+            flex: 1;
+            padding: 15px;
+            background: #111;
+            border: 1px solid #00ff41;
+            color: #00ff41;
+            font-family: 'Courier New', monospace;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        .voice-btn {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, #00ff41, #00ccff);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5rem;
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.5);
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .voice-btn:hover, .voice-btn.recording {
+            transform: scale(1.1);
+            box-shadow: 0 0 30px rgba(0, 255, 65, 0.8);
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1.1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .send-btn {
+            padding: 15px 25px;
+            background: #00ff41;
+            color: #000;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-family: 'Courier New', monospace;
+            transition: all 0.3s;
+        }
+
+        .send-btn:hover {
+            background: #00ccff;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 255, 65, 0.4);
+        }
+
+        .section {
+            background: rgba(0, 20, 0, 0.9);
+            border: 2px solid #00ff41;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 0 30px rgba(0, 255, 65, 0.2);
+            backdrop-filter: blur(15px);
+        }
+
+        .section h2 {
+            color: #00ccff;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            text-align: center;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+        }
+
+        .video-card {
+            background: rgba(0, 0, 0, 0.8);
+            border: 1px solid #333;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .video-card:hover {
+            border-color: #00ff41;
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .video-card iframe {
+            width: 100%;
+            height: 200px;
+            border: none;
+        }
+
+        .video-info {
+            padding: 15px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-card {
+            text-align: center;
+            padding: 20px;
+            background: rgba(0, 255, 65, 0.1);
+            border: 1px solid #00ff41;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .skill-card:hover {
+            background: rgba(0, 255, 65, 0.2);
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.4);
+        }
+
+        .blink {
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        @media (max-width: 768px) {
+            .logo { font-size: 2rem; }
+            .chat-input-container { flex-direction: column; }
+            .voice-btn { width: 50px; height: 50px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Matrix Background -->
+    <canvas id="matrix"></canvas>
+
+    <!-- Header -->
+    <div class="header">
+        <h1 class="logo">AItzaz Hacker</h1>
+        <p class="subtitle">Ethical Hacking & Coding AI Platform</p>
+    </div>
+
+    <div class="main-container">
+        <!-- AI Chat Section -->
+        <div class="ai-chat">
+            <h2>🤖 AItzaz AI Assistant <span class="blink">█</span></h2>
+            <div class="chat-messages" id="chat-messages">
+                <div class="message ai-message">
+                    🎤 Welcome Hacker! Apna naam batao... (Voice ya Text me)
+                </div>
+            </div>
+            <div class="chat-input-container">
+                <input type="text" id="chat-input" placeholder="Yahan type karo ya mic use karo...">
+                <button class="voice-btn" id="voice-btn" title="Voice Input">🎤</button>
+                <button class="send-btn" onclick="sendMessage()">Send</button>
+            </div>
+        </div>
+
+        <!-- Skills Section -->
+        <div class="section">
+            <h2>🎯 Kya Seekhna Chahte Ho?</h2>
+            <div class="skills-grid">
+                <div class="skill-card" onclick="askAI('ethical hacking sikhao')">
+                    <h3>🛡️ Ethical Hacking</h3>
+                    <p>SQL Injection, XSS, CSRF</p>
+                </div>
+                <div class="skill-card" onclick="askAI('python programming sikhao')">
+                    <h3>🐍 Python</h3>
+                    <p>Beginner to Advanced</p>
+                </div>
+                <div class="skill-card" onclick="askAI('javascript sikhao')">
+                    <h3>⚡ JavaScript</h3>
+                    <p>Web Development</p>
+                </div>
+                <div class="skill-card" onclick="askAI('bug bounty kaise karein')">
+                    <h3>💰 Bug Bounty</h3>
+                    <p>Legal Hacking</p>
+                </div>
+                <div class="skill-card" onclick="askAI('penetration testing sikhao')">
+                    <h3>🔍 Pentesting</h3>
+                    <p>Nmap, Metasploit</p>
+                </div>
+                <div class="skill-card" onclick="askAI('cybersecurity basics')">
+                    <h3>🛡️ Cybersecurity</h3>
+                    <p>Network Security</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Video Learning Section -->
+        <div class="section">
+            <h2>📺 Recommended Learning Videos</h2>
+            <div class="video-grid" id="video-grid">
+                <!-- Videos dynamically loaded by AI -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Matrix Rain Effect
+        const canvas = document.getElementById('matrix');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const matrix = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ123456789@#$%^&*()'.split('');
+        const fontSize = 12;
+        const columns = canvas.width / fontSize;
+        const drops = Array(Math.floor(columns)).fill(1);
+
+        function drawMatrix() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#00ff41';
+            ctx.font = `${fontSize}px monospace`;
+            
+            drops.forEach((drop, i) => {
+                const text = matrix[Math.floor(Math.random() * matrix.length)];
+                ctx.fillText(text, i * fontSize, drop * fontSize);
+                if (drop * fontSize > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                drops[i]++;
+            });
+        }
+        setInterval(drawMatrix, 50);
+
+        // Resize canvas on window resize
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        // AI Responses Database
+        const aiResponses = {
+            welcome: [
+                "Welcome {name}! Main AItzaz Hacker hun. Ethical hacking aur coding me madad karunga.",
+                "Hello {name}! Cybersecurity aur programming ke secrets sikhaunga. Kya seekhna chahte ho?",
+                "Namaste {name}! Legal hacking aur coding master banne me help karunga!"
+            ],
+            'ethical hacking': [
+                "Ethical Hacking = Authorized security testing!\n\n1. Recon → 2. Scanning → 3. Gaining Access → 4. Maintaining Access → 5. Covering Tracks\n\nTools: Nmap, Burp Suite, Metasploit\n\nLegal hai jab company permission de!",
+                "Steps:\n1. Nmap -sV target.com (ports scan)\n2. Nikto -h target.com (web vulns)\n3. SQLMap for SQL injection\n\nHamesha permission lo pehle!"
+            ],
+            'python': [
+                "Python for Hackers:\n```python\n# Port Scanner\n\nimport socket\n\ntarget = 'scanme.nmap.org'\nfor port in range(1, 100):\n    sock = socket.socket()\n    result = sock.connect_ex((target, port))\n    if result == 0:\n        print(f'Port {port} OPEN')\n```\nPractice karo!"
+            ],
+            'javascript': [
+                "JS for Web Pentesting:\n```javascript\n// XSS Test\nalert('XSS Test');\n\n// DOM XSS\nlocation.hash.slice(1)\n```\n\nBurp Suite me Interceptor use karo requests capture karne ke liye."
+            ],
+            'bug bounty': [
+                "Bug Bounty Steps:\n1. HackerOne/Bugcrowd join karo\n2. Scope padho carefully\n3. OWASP Top 10 test karo\n4. Clear repro steps likho\n5. $100-$50k tak mil sakta hai!\n\nLegal aur safe!"
+            ],
+            default: [
+                "Bohot acha sawal! Ethical hacking me yeh important hai:\n\n1. Hamesha permission lo\n2. OWASP Top 10 study karo\n3. Practice labs: HackTheBox, TryHackMe\n4. Certifications: CEH, OSCP\n\nAur kya seekhna hai?"
+            ]
+        };
+
+        let userName = '';
+        let isRecording = false;
+        let recognition;
+
+        // Initialize Speech Recognition
+        if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+            recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+            recognition.continuous = false;
+            recognition.interimResults = false;
+            recognition.lang = 'hi-IN'; // Hindi/English mix
+        }
+
+        // Welcome Message
+        window.addEventListener('load', () => {
+            speak("Welcome hacker, apna naam batao");
+            typeMessage("ai", "🎤 Welcome Hacker! Apna naam batao... (Voice ya Text me)");
+        });
+
+        // Voice Button
+        document.getElementById('voice-btn').addEventListener('click', toggleVoice);
+
+        function toggleVoice() {
+            const btn = document.getElementById('voice-btn');
+            
+            if (!isRecording) {
+                startRecording();
+                btn.classList.add('recording');
+                btn.textContent = '⏹️';
+            } else {
+                stopRecording();
+                btn.classList.remove('recording');
+                btn.textContent = '🎤';
+            }
+        }
+
+        function startRecording() {
+            isRecording = true;
+            if (recognition) {
+                recognition.start();
+            }
+        }
+
+        function stopRecording() {
+            isRecording = false;
+            if (recognition) {
+                recognition.stop();
+            }
+        }
+
+        // Speech Recognition Events
+        if (recognition) {
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript.toLowerCase();
+                document.getElementById('chat-input').value = transcript;
+                processMessage(transcript);
+            };
+
+            recognition.onerror = () => {
+                typeMessage("ai", "❌ Mic error. Browser permission check karo.");
+                speak("Microphone error. Browser permissions check kariye.");
+            };
+        }
+
+        // Send Message
+        document.getElementById('chat-input').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+
+        function sendMessage() {
+            const input = document.getElementById('chat-input');
+            const message = input.value.trim();
+            if (message) {
+                typeMessage("user", message);
+                processMessage(message);
+                input.value = '';
+            }
+        }
+
+        function processMessage(message) {
+            // Extract name from first message
+            if (!userName && (message.includes('mera naam') || message.match(/hi|hello|naam|name/i))) {
+                userName = message.split(' ')[0].toUpperCase() || 'Hacker';
+            }
+
+            // Find response
+            let key = 'default';
+            for (let topic in aiResponses) {
+                if (message.includes(topic)) {
+                    key = topic;
+                    break;
+                }
+            }
+
+            const responses = aiResponses[key];
+            const response = responses[Math.floor(Math.random() * responses.length)]
+                .replace('{name}', userName);
+
+            setTimeout(() => {
+                typeMessage("ai", response);
+                speak(response);
+                suggestVideos(key);
+            }, 1000);
+        }
+
+        function typeMessage(sender, text) {
+            const messages = document.getElementById('chat-messages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}-message`;
+            
+            messages.appendChild(messageDiv);
+            messages.scrollTop = messages.scrollHeight;
+
+            let i = 0;
+            const typeInterval = setInterval(() => {
+                if (i < text.length) {
+                    messageDiv.textContent += text.charAt(i);
+                    i++;
+                } else {
+                    clearInterval(typeInterval);
+                }
+            }, 30);
+        }
+
+        function speak(text) {
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.rate = 0.9;
+            utterance.pitch = 0.9;
+            utterance.lang = 'hi-IN';
+            speechSynthesis.speak(utterance);
+        }
+
+        function askAI(topic) {
+            document.getElementById('chat-input').value = topic;
+            sendMessage();
+        }
+
+        function suggestVideos(topic) {
+            const videoGrid = document.getElementById('video-grid');
+            const videos = {
+                'ethical hacking': [
+                    { title: 'Ethical Hacking Tutorial', id: 'dQw4w9WgXcQ', channel: 'NetworkChuck' },
+                    { title: 'SQL Injection Explained', id: 'example1', channel: 'LiveOverflow' }
+                ],
+                'python': [
+                    { title: 'Python for Beginners', id: 'example2', channel: 'freeCodeCamp' },
+                    { title: 'Python Hacking Tools', id: 'example3', channel: 'NetworkChuck' }
+                ],
+                default: [
+                    { title: 'Cybersecurity Basics', id: 'example4', channel: 'Hak5' }
+                ]
+            };
+
+            const suggestedVideos = videos[topic] || videos.default;
+            videoGrid.innerHTML = suggestedVideos.map(video => `
+                <div class="video-card">
+                    <iframe src="https://www.youtube.com/embed/${video.id}" allowfullscreen></iframe>
+                    <div class="video-info">
+                        <h4>${video.title}</h4>
+                        <p>${video.channel}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Skill cards click handlers already in HTML onclick
+    </script>
+</body>
+</html>
