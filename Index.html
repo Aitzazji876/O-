@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AItzaz Hacker – Ethical Hacking & Coding AI Platform</title>
+    <title>AItzaz Hacker – Ultimate AI Coding & Ethical Hacking Platform</title>
     <meta name="theme-color" content="#00ff41">
     
     <style>
@@ -14,537 +14,707 @@
         }
 
         body {
-            background: linear-gradient(135deg, #000 0%, #001100 50%, #000 100%);
+            background: radial-gradient(ellipse at top, #0a0a0a 0%, #000 70%);
             color: #00ff41;
-            font-family: 'Courier New', monospace;
-            min-height: 100vh;
+            font-family: 'Courier New', 'Consolas', monospace;
             overflow-x: hidden;
+            min-height: 100vh;
             position: relative;
         }
 
-        /* Matrix Rain Effect */
-        canvas {
+        /* Matrix Rain */
+        #matrix-bg {
             position: fixed;
             top: 0;
             left: 0;
             z-index: 1;
-            opacity: 0.3;
+            opacity: 0.2;
         }
 
+        /* Glitch Effect */
+        .glitch {
+            position: relative;
+            animation: glitch 2s infinite;
+        }
+
+        @keyframes glitch {
+            0%, 100% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+        }
+
+        /* Header */
         .header {
             position: relative;
             z-index: 10;
-            padding: 20px;
+            padding: 30px;
             text-align: center;
-            background: rgba(0, 20, 0, 0.8);
-            backdrop-filter: blur(10px);
-            border-bottom: 2px solid #00ff41;
+            background: linear-gradient(180deg, rgba(0,20,0,0.9) 0%, rgba(0,0,0,0.95) 100%);
+            border-bottom: 3px solid #00ff41;
+            box-shadow: 0 10px 50px rgba(0,255,65,0.3);
         }
 
         .logo {
-            font-size: 3rem;
-            background: linear-gradient(45deg, #00ff41, #00ccff, #ff00ff, #00ff41);
-            background-size: 300% 300%;
-            background-clip: text;
+            font-size: clamp(2rem, 5vw, 4rem);
+            background: linear-gradient(45deg, #00ff41, #ff0040, #00ccff, #ffaa00, #00ff41);
+            background-size: 400% 400%;
             -webkit-background-clip: text;
+            background-clip: text;
             -webkit-text-fill-color: transparent;
-            animation: rainbow 4s ease infinite;
-            text-shadow: 0 0 30px #00ff41;
+            animation: rainbow 3s ease infinite, glitch 0.3s infinite;
+            text-shadow: 0 0 40px #00ff41;
+            letter-spacing: 5px;
             margin-bottom: 10px;
         }
 
         @keyframes rainbow {
-            0%, 100% { background-position: 0% 50%; }
+            0% { background-position: 0% 50%; }
             50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
         }
 
-        .subtitle {
+        .tagline {
             font-size: 1.2rem;
             opacity: 0.8;
+            animation: typing 4s steps(40) infinite;
         }
 
+        @keyframes typing {
+            0%, 90%, 100% { width: 100%; }
+            60%, 95% { width: 0; }
+        }
+
+        /* Main Layout */
         .main-container {
-            max-width: 1200px;
+            max-width: 1400px;
             margin: 0 auto;
             padding: 20px;
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 30px;
             position: relative;
             z-index: 10;
         }
 
+        @media (max-width: 1024px) {
+            .main-container {
+                grid-template-columns: 1fr;
+                padding: 10px;
+            }
+        }
+
+        /* AI Chat - Main Feature */
         .ai-chat {
-            background: rgba(0, 20, 0, 0.9);
+            background: rgba(5, 5, 15, 0.95);
             border: 2px solid #00ff41;
-            border-radius: 15px;
-            padding: 25px;
-            margin-bottom: 30px;
-            box-shadow: 0 0 50px rgba(0, 255, 65, 0.3);
-            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 30px;
+            height: 70vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 60px rgba(0, 255, 65, 0.4);
+            backdrop-filter: blur(20px);
+        }
+
+        .chat-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .chat-title {
+            font-size: 1.5rem;
+            color: #00ccff;
+            margin-bottom: 10px;
+        }
+
+        .status-indicator {
+            width: 20px;
+            height: 20px;
+            background: #ff4444;
+            border-radius: 50%;
+            display: inline-block;
+            animation: pulse-red 1.5s infinite;
+            margin-left: 10px;
+        }
+
+        @keyframes pulse-red {
+            0% { box-shadow: 0 0 0 0 rgba(255, 68, 68, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(255, 68, 68, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 68, 68, 0); }
+        }
+
+        .status-online .status-indicator {
+            background: #00ff41;
+            animation: pulse-green 1.5s infinite;
+        }
+
+        @keyframes pulse-green {
+            0% { box-shadow: 0 0 0 0 rgba(0, 255, 65, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(0, 255, 65, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 255, 65, 0); }
         }
 
         .chat-messages {
-            height: 400px;
-            overflow-y: auto;
-            background: #000;
-            border: 1px solid #00ff41;
-            border-radius: 10px;
+            flex: 1;
+            background: rgba(0, 0, 0, 0.8);
+            border: 1px solid #333;
+            border-radius: 15px;
             padding: 20px;
+            overflow-y: auto;
             margin-bottom: 20px;
-            font-family: 'Courier New', monospace;
+            font-size: 14px;
             line-height: 1.6;
+            max-height: 450px;
         }
 
         .message {
-            margin-bottom: 15px;
-            padding: 10px;
-            border-radius: 8px;
+            margin-bottom: 20px;
+            animation: fadeIn 0.5s ease-in;
         }
 
-        .user-message {
-            background: rgba(0, 255, 65, 0.2);
-            text-align: right;
-            border-right: 3px solid #00ff41;
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .ai-message {
             background: rgba(0, 204, 255, 0.1);
-            border-left: 3px solid #00ccff;
+            border-left: 4px solid #00ccff;
+            padding: 15px;
+            border-radius: 0 10px 10px 10px;
+        }
+
+        .user-message {
+            background: rgba(0, 255, 65, 0.15);
+            border-right: 4px solid #00ff41;
+            padding: 15px;
+            border-radius: 10px 10px 10px 0;
+            margin-left: 40px;
         }
 
         .chat-input-container {
             display: flex;
-            gap: 10px;
+            gap: 15px;
+            align-items: flex-end;
         }
 
         #chat-input {
             flex: 1;
-            padding: 15px;
-            background: #111;
-            border: 1px solid #00ff41;
+            padding: 18px 20px;
+            background: rgba(10, 10, 20, 0.9);
+            border: 2px solid #00ff41;
             color: #00ff41;
-            font-family: 'Courier New', monospace;
-            border-radius: 8px;
+            border-radius: 25px;
+            font-family: inherit;
             font-size: 16px;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        #chat-input:focus {
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.5);
+            border-color: #00ccff;
         }
 
         .voice-btn {
-            width: 60px;
-            height: 60px;
-            background: linear-gradient(45deg, #00ff41, #00ccff);
+            width: 65px;
+            height: 65px;
             border: none;
             border-radius: 50%;
+            background: linear-gradient(45deg, #ff0040, #ff4444);
+            color: white;
+            font-size: 1.4rem;
             cursor: pointer;
-            font-size: 1.5rem;
-            box-shadow: 0 0 20px rgba(0, 255, 65, 0.5);
             transition: all 0.3s;
+            box-shadow: 0 0 25px rgba(255, 0, 64, 0.5);
             display: flex;
             align-items: center;
             justify-content: center;
         }
 
-        .voice-btn:hover, .voice-btn.recording {
-            transform: scale(1.1);
-            box-shadow: 0 0 30px rgba(0, 255, 65, 0.8);
-            animation: pulse 1s infinite;
+        .voice-btn:hover:not(.recording) {
+            transform: scale(1.05);
+            box-shadow: 0 0 35px rgba(255, 0, 64, 0.8);
         }
 
-        @keyframes pulse {
+        .voice-btn.recording {
+            background: linear-gradient(45deg, #ff4444, #ff6666);
+            animation: recordingPulse 0.6s infinite;
+            transform: scale(1.1);
+        }
+
+        @keyframes recordingPulse {
             0%, 100% { transform: scale(1.1); }
-            50% { transform: scale(1.2); }
+            50% { transform: scale(1.25); }
         }
 
         .send-btn {
-            padding: 15px 25px;
-            background: #00ff41;
+            padding: 18px 30px;
+            background: linear-gradient(45deg, #00ff41, #00ccff);
             color: #000;
             border: none;
-            border-radius: 8px;
+            border-radius: 25px;
             cursor: pointer;
+            font-family: inherit;
             font-weight: bold;
-            font-family: 'Courier New', monospace;
+            font-size: 16px;
             transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(0, 255, 65, 0.3);
         }
 
         .send-btn:hover {
-            background: #00ccff;
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(0, 255, 65, 0.4);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 255, 65, 0.5);
         }
 
-        .section {
-            background: rgba(0, 20, 0, 0.9);
-            border: 2px solid #00ff41;
-            border-radius: 15px;
+        /* Sidebar - Terminal + Videos */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            height: fit-content;
+        }
+
+        .terminal-section, .video-section {
+            background: rgba(5, 5, 15, 0.95);
+            border: 2px solid #ff0040;
+            border-radius: 20px;
             padding: 25px;
-            margin-bottom: 30px;
-            box-shadow: 0 0 30px rgba(0, 255, 65, 0.2);
-            backdrop-filter: blur(15px);
+            box-shadow: 0 0 40px rgba(255, 0, 64, 0.3);
+            backdrop-filter: blur(20px);
         }
 
-        .section h2 {
-            color: #00ccff;
-            margin-bottom: 20px;
-            font-size: 1.8rem;
-            text-align: center;
-        }
-
-        .video-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 20px;
-        }
-
-        .video-card {
-            background: rgba(0, 0, 0, 0.8);
-            border: 1px solid #333;
-            border-radius: 10px;
-            overflow: hidden;
-            transition: all 0.3s;
-        }
-
-        .video-card:hover {
-            border-color: #00ff41;
-            box-shadow: 0 0 20px rgba(0, 255, 65, 0.3);
-            transform: translateY(-5px);
-        }
-
-        .video-card iframe {
-            width: 100%;
-            height: 200px;
-            border: none;
-        }
-
-        .video-info {
-            padding: 15px;
-        }
-
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
-        }
-
-        .skill-card {
-            text-align: center;
-            padding: 20px;
-            background: rgba(0, 255, 65, 0.1);
+        .terminal {
+            background: #000;
             border: 1px solid #00ff41;
             border-radius: 10px;
-            cursor: pointer;
-            transition: all 0.3s;
+            height: 250px;
+            padding: 20px;
+            font-size: 13px;
+            overflow-y: auto;
+            position: relative;
+            white-space: pre-wrap;
         }
 
-        .skill-card:hover {
-            background: rgba(0, 255, 65, 0.2);
-            box-shadow: 0 0 20px rgba(0, 255, 65, 0.4);
+        .terminal::after {
+            content: '█';
+            position: absolute;
+            right: 20px;
+            bottom: 20px;
+            animation: blink-cursor 1s infinite;
+            color: #00ff41;
         }
 
-        .blink {
-            animation: blink 1s infinite;
-        }
-
-        @keyframes blink {
+        @keyframes blink-cursor {
             0%, 50% { opacity: 1; }
             51%, 100% { opacity: 0; }
         }
 
+        .video-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .video-item {
+            background: rgba(0, 0, 0, 0.7);
+            border: 1px solid #333;
+            border-radius: 10px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .video-item:hover {
+            border-color: #00ff41;
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.3);
+        }
+
+        /* Responsive */
         @media (max-width: 768px) {
+            .main-container {
+                padding: 10px;
+                gap: 15px;
+            }
+            .ai-chat {
+                height: 60vh;
+                padding: 20px;
+            }
             .logo { font-size: 2rem; }
-            .chat-input-container { flex-direction: column; }
-            .voice-btn { width: 50px; height: 50px; }
         }
     </style>
 </head>
 <body>
     <!-- Matrix Background -->
-    <canvas id="matrix"></canvas>
+    <canvas id="matrix-bg"></canvas>
 
     <!-- Header -->
-    <div class="header">
-        <h1 class="logo">AItzaz Hacker</h1>
-        <p class="subtitle">Ethical Hacking & Coding AI Platform</p>
-    </div>
+    <header class="header">
+        <h1 class="logo glitch">AItzaz Hacker</h1>
+        <p class="tagline">Ultimate AI Coding & Ethical Hacking Platform</p>
+    </header>
 
     <div class="main-container">
-        <!-- AI Chat Section -->
+        <!-- Main AI Chat -->
         <div class="ai-chat">
-            <h2>🤖 AItzaz AI Assistant <span class="blink">█</span></h2>
-            <div class="chat-messages" id="chat-messages">
-                <div class="message ai-message">
-                    🎤 Welcome Hacker! Apna naam batao... (Voice ya Text me)
-                </div>
+            <div class="chat-header">
+                <h2 class="chat-title">
+                    🤖 AItzaz AI Assistant
+                    <span class="status-indicator" id="status-indicator"></span>
+                </h2>
+                <p id="greeting-text" style="opacity: 0.7; font-size: 0.9rem;">Listening...</p>
             </div>
+            
+            <div class="chat-messages" id="chat-messages"></div>
+            
             <div class="chat-input-container">
-                <input type="text" id="chat-input" placeholder="Yahan type karo ya mic use karo...">
+                <input type="text" id="chat-input" placeholder="Type your question or use voice... (Ctrl+Enter)">
                 <button class="voice-btn" id="voice-btn" title="Voice Input">🎤</button>
-                <button class="send-btn" onclick="sendMessage()">Send</button>
+                <button class="send-btn" onclick="sendMessage()">SEND</button>
             </div>
         </div>
 
-        <!-- Skills Section -->
-        <div class="section">
-            <h2>🎯 Kya Seekhna Chahte Ho?</h2>
-            <div class="skills-grid">
-                <div class="skill-card" onclick="askAI('ethical hacking sikhao')">
-                    <h3>🛡️ Ethical Hacking</h3>
-                    <p>SQL Injection, XSS, CSRF</p>
-                </div>
-                <div class="skill-card" onclick="askAI('python programming sikhao')">
-                    <h3>🐍 Python</h3>
-                    <p>Beginner to Advanced</p>
-                </div>
-                <div class="skill-card" onclick="askAI('javascript sikhao')">
-                    <h3>⚡ JavaScript</h3>
-                    <p>Web Development</p>
-                </div>
-                <div class="skill-card" onclick="askAI('bug bounty kaise karein')">
-                    <h3>💰 Bug Bounty</h3>
-                    <p>Legal Hacking</p>
-                </div>
-                <div class="skill-card" onclick="askAI('penetration testing sikhao')">
-                    <h3>🔍 Pentesting</h3>
-                    <p>Nmap, Metasploit</p>
-                </div>
-                <div class="skill-card" onclick="askAI('cybersecurity basics')">
-                    <h3>🛡️ Cybersecurity</h3>
-                    <p>Network Security</p>
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <!-- Hacker Terminal -->
+            <div class="terminal-section">
+                <h3 style="color: #ff0040; margin-bottom: 15px;">💻 Hacker Terminal</h3>
+                <div class="terminal" id="terminal">
+aitzaz@hackersuite:~$ nmap -sV target.com
+Starting Nmap 7.94...
+PORT    STATE  SERVICE
+80/tcp  open   http
+443/tcp open   https
+aitzaz@hackersuite:~$ nikto -h target.com
++ /login.php?id=1 (SQL Injection?)
+aitzaz@hackersuite:~$ 
                 </div>
             </div>
-        </div>
 
-        <!-- Video Learning Section -->
-        <div class="section">
-            <h2>📺 Recommended Learning Videos</h2>
-            <div class="video-grid" id="video-grid">
-                <!-- Videos dynamically loaded by AI -->
+            <!-- Video Recommendations -->
+            <div class="video-section">
+                <h3 style="color: #ff0040; margin-bottom: 15px;">📺 AI Recommendations</h3>
+                <div class="video-grid" id="video-grid">
+                    <div class="video-item">
+                        <strong>🔥 Ethical Hacking Basics</strong><br>
+                        <small>NetworkChuck • 2.1M views</small>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 
     <script>
-        // Matrix Rain Effect
-        const canvas = document.getElementById('matrix');
-        const ctx = canvas.getContext('2d');
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-
-        const matrix = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ123456789@#$%^&*()'.split('');
-        const fontSize = 12;
-        const columns = canvas.width / fontSize;
-        const drops = Array(Math.floor(columns)).fill(1);
-
-        function drawMatrix() {
-            ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-            ctx.fillStyle = '#00ff41';
-            ctx.font = `${fontSize}px monospace`;
-            
-            drops.forEach((drop, i) => {
-                const text = matrix[Math.floor(Math.random() * matrix.length)];
-                ctx.fillText(text, i * fontSize, drop * fontSize);
-                if (drop * fontSize > canvas.height && Math.random() > 0.975) {
-                    drops[i] = 0;
-                }
-                drops[i]++;
-            });
-        }
-        setInterval(drawMatrix, 50);
-
-        // Resize canvas on window resize
-        window.addEventListener('resize', () => {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        });
-
-        // AI Responses Database
-        const aiResponses = {
-            welcome: [
-                "Welcome {name}! Main AItzaz Hacker hun. Ethical hacking aur coding me madad karunga.",
-                "Hello {name}! Cybersecurity aur programming ke secrets sikhaunga. Kya seekhna chahte ho?",
-                "Namaste {name}! Legal hacking aur coding master banne me help karunga!"
-            ],
-            'ethical hacking': [
-                "Ethical Hacking = Authorized security testing!\n\n1. Recon → 2. Scanning → 3. Gaining Access → 4. Maintaining Access → 5. Covering Tracks\n\nTools: Nmap, Burp Suite, Metasploit\n\nLegal hai jab company permission de!",
-                "Steps:\n1. Nmap -sV target.com (ports scan)\n2. Nikto -h target.com (web vulns)\n3. SQLMap for SQL injection\n\nHamesha permission lo pehle!"
-            ],
-            'python': [
-                "Python for Hackers:\n```python\n# Port Scanner\n\nimport socket\n\ntarget = 'scanme.nmap.org'\nfor port in range(1, 100):\n    sock = socket.socket()\n    result = sock.connect_ex((target, port))\n    if result == 0:\n        print(f'Port {port} OPEN')\n```\nPractice karo!"
-            ],
-            'javascript': [
-                "JS for Web Pentesting:\n```javascript\n// XSS Test\nalert('XSS Test');\n\n// DOM XSS\nlocation.hash.slice(1)\n```\n\nBurp Suite me Interceptor use karo requests capture karne ke liye."
-            ],
-            'bug bounty': [
-                "Bug Bounty Steps:\n1. HackerOne/Bugcrowd join karo\n2. Scope padho carefully\n3. OWASP Top 10 test karo\n4. Clear repro steps likho\n5. $100-$50k tak mil sakta hai!\n\nLegal aur safe!"
-            ],
-            default: [
-                "Bohot acha sawal! Ethical hacking me yeh important hai:\n\n1. Hamesha permission lo\n2. OWASP Top 10 study karo\n3. Practice labs: HackTheBox, TryHackMe\n4. Certifications: CEH, OSCP\n\nAur kya seekhna hai?"
-            ]
-        };
-
+        // ================= GLOBAL STATE =================
         let userName = '';
+        let isOnline = true;
         let isRecording = false;
         let recognition;
 
         // Initialize Speech Recognition
-        if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
-            recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
-            recognition.continuous = false;
-            recognition.interimResults = false;
-            recognition.lang = 'hi-IN'; // Hindi/English mix
+        function initSpeech() {
+            if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+                recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+                recognition.continuous = false;
+                recognition.interimResults = false;
+                recognition.lang = 'hi-IN';
+                
+                recognition.onresult = handleVoiceInput;
+                recognition.onerror = handleVoiceError;
+                recognition.onend = handleVoiceEnd;
+            }
         }
 
-        // Welcome Message
-        window.addEventListener('load', () => {
-            speak("Welcome hacker, apna naam batao");
-            typeMessage("ai", "🎤 Welcome Hacker! Apna naam batao... (Voice ya Text me)");
-        });
+        // ================= MATRIX RAIN =================
+        function initMatrix() {
+            const canvas = document.getElementById('matrix-bg');
+            const ctx = canvas.getContext('2d');
+            
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
 
-        // Voice Button
+            const chars = '01アイツァズハッカーABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789$+-*/=%#&@;:,.,?{}[]|'.split('');
+            const fontSize = 14;
+            const columns = canvas.width / fontSize;
+            const drops = Array(Math.floor(columns)).fill(1);
+
+            function draw() {
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                
+                ctx.fillStyle = `hsl(${Date.now() * 0.001 % 360}, 100%, 50%)`;
+                ctx.font = `${fontSize}px monospace`;
+                
+                drops.forEach((y, i) => {
+                    const text = chars[Math.floor(Math.random() * chars.length)];
+                    ctx.fillText(text, i * fontSize, y * fontSize);
+                    
+                    if (y * fontSize > canvas.height && Math.random() > 0.975) {
+                        drops[i] = 0;
+                    }
+                    drops[i]++;
+                });
+            }
+
+            setInterval(draw, 50);
+            window.addEventListener('resize', () => {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            });
+        }
+
+        // ================= AI BRAIN =================
+        const aiBrain = {
+            topics: {
+                'hacking': {
+                    responses: [
+                        `🛡️ Ethical Hacking Guide for ${userName}:\n\n1️⃣ RECON: whois, dig, nmap -sn\n2️⃣ SCAN: nmap -sV -sC -O\n3️⃣ ENUM: gobuster, ffuf\n4️⃣ EXPLOIT: Metasploit (legal targets only)\n\n💡 Practice: HackTheBox, TryHackMe\n⚠️ Permission FIRST!`,
+                        `🔥 Common Web Vulns:\n• SQLi: ' OR 1=1 --\n• XSS: <script>alert(1)</script>\n• CSRF: Token missing\n• IDOR: /user/1 → /user/2\n\n🛠️ Tools: Burp Suite, OWASP ZAP`
+                    ]
+                },
+                'python': {
+                    responses: [
+                        `🐍 Python Pentest Tool:\n\`\`\`python
+import requests
+import sys
+
+target = sys.argv[1]
+url = f"{target}/login.php"
+
+# SQL Injection Test
+payloads = ["' OR 1=1--", "' UNION SELECT 1,2,3--"]
+for payload in payloads:
+    data = {"username": payload, "password": "test"}
+    r = requests.post(url, data=data)
+    if "welcome" in r.text.lower():
+        print(f"[+] SQLi Found: {payload}")
+\`\`\`\nPractice responsibly!`
+                    ]
+                },
+                'javascript': {
+                    responses: [
+                        `⚡ JS for Web Security:\n\`\`\`javascript
+// XSS Detection
+document.addEventListener('DOMContentLoaded', () => {
+    if (location.hash.includes('<script>')) {
+        alert('Potential XSS detected!');
+    }
+});
+
+// DOM Clobbering Test
+if (window.name && window.name.includes('</script>')) {
+    console.log('DOM Clobbering possible');
+}
+\`\`\``
+                    ]
+                },
+                'bug bounty': {
+                    responses: [
+                        `💰 Bug Bounty Success Path ${userName}:\n\n1️⃣ Platforms: HackerOne, Bugcrowd\n2️⃣ Read SCOPE carefully\n3️⃣ OWASP Top 10 → IDOR, SSRF, RCE\n4️⃣ Write PERFECT report\n5️⃣ $500-$50K bounties!\n\n📈 Top hunters: @nahamsec, @zseano`
+                    ]
+                }
+            },
+            default: [
+                `Hey ${userName}! Main AItzaz Hacker AI hun.\n\n🎯 Kya seekhna chahte ho?\n• "ethical hacking sikhao"\n• "python code example"\n• "bug bounty tips"\n• "pentesting steps"\n\nMic use karo ya type karo! 🚀`,
+                `Ethical Hacking = Legal Security Testing!\n\n✅ Permission lo\n✅ Companies hire ethical hackers\n✅ Bug bounties = $$$ (legal)\n❌ Blackhat = Jail\n\nKya topic chahiye ${userName}?`
+            ]
+        };
+
+        // ================= VOICE SYSTEM =================
         document.getElementById('voice-btn').addEventListener('click', toggleVoice);
 
         function toggleVoice() {
             const btn = document.getElementById('voice-btn');
-            
             if (!isRecording) {
-                startRecording();
+                startVoice();
                 btn.classList.add('recording');
                 btn.textContent = '⏹️';
             } else {
-                stopRecording();
+                stopVoice();
                 btn.classList.remove('recording');
                 btn.textContent = '🎤';
             }
         }
 
-        function startRecording() {
+        function startVoice() {
             isRecording = true;
-            if (recognition) {
-                recognition.start();
-            }
+            document.getElementById('chat-input').placeholder = 'Listening... Boliye!';
+            if (recognition) recognition.start();
         }
 
-        function stopRecording() {
+        function stopVoice() {
             isRecording = false;
-            if (recognition) {
-                recognition.stop();
-            }
+            document.getElementById('chat-input').placeholder = 'Type your question or use voice...';
+            if (recognition) recognition.stop();
         }
 
-        // Speech Recognition Events
-        if (recognition) {
-            recognition.onresult = (event) => {
-                const transcript = event.results[0][0].transcript.toLowerCase();
-                document.getElementById('chat-input').value = transcript;
-                processMessage(transcript);
-            };
-
-            recognition.onerror = () => {
-                typeMessage("ai", "❌ Mic error. Browser permission check karo.");
-                speak("Microphone error. Browser permissions check kariye.");
-            };
+        function handleVoiceInput(event) {
+            const transcript = event.results[0][0].transcript;
+            document.getElementById('chat-input').value = transcript;
+            processAI(transcript);
         }
 
-        // Send Message
+        function handleVoiceError() {
+            addAIMessage('❌ Voice error. Mic permission check karo ya text use karo.');
+        }
+
+        function handleVoiceEnd() {
+            stopVoice();
+        }
+
+        // ================= MAIN CHAT =================
         document.getElementById('chat-input').addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') sendMessage();
+            if (e.key === 'Enter' && !isRecording) {
+                sendMessage();
+            }
         });
+
+        document.querySelector('.send-btn').addEventListener('click', sendMessage);
 
         function sendMessage() {
             const input = document.getElementById('chat-input');
             const message = input.value.trim();
-            if (message) {
-                typeMessage("user", message);
-                processMessage(message);
+            if (message && !isRecording) {
+                addUserMessage(message);
+                processAI(message);
                 input.value = '';
             }
         }
 
-        function processMessage(message) {
-            // Extract name from first message
-            if (!userName && (message.includes('mera naam') || message.match(/hi|hello|naam|name/i))) {
-                userName = message.split(' ')[0].toUpperCase() || 'Hacker';
+        function addUserMessage(text) {
+            typeMessage('user-message', text);
+        }
+
+        function addAIMessage(text) {
+            typeMessage('ai-message', text);
+            speakText(text);
+        }
+
+        function typeMessage(type, text) {
+            const messages = document.getElementById('chat-messages');
+            const msgDiv = document.createElement('div');
+            msgDiv.className = `message ${type}`;
+            messages.appendChild(msgDiv);
+            messages.scrollTop = messages.scrollHeight;
+
+            let i = 0;
+            const timer = setInterval(() => {
+                if (i < text.length) {
+                    msgDiv.textContent += text[i];
+                    i++;
+                } else {
+                    clearInterval(timer);
+                }
+            }, 25);
+        }
+
+        function processAI(input) {
+            input = input.toLowerCase();
+            
+            // Name detection
+            if (!userName) {
+                const nameMatch = input.match(/(?:naam|name)\s*([a-zA-Z]+)/i);
+                if (nameMatch) {
+                    userName = nameMatch[1].charAt(0).toUpperCase() + nameMatch[1].slice(1);
+                    addAIMessage(`👋 Nice to meet you ${userName}! Main AItzaz Hacker AI hun. Kya seekhna chahte ho?`);
+                    updateStatus('online');
+                    return;
+                }
             }
 
-            // Find response
-            let key = 'default';
-            for (let topic in aiResponses) {
-                if (message.includes(topic)) {
-                    key = topic;
+            // Topic matching
+            let topic = 'default';
+            for (let key in aiBrain.topics) {
+                if (input.includes(key)) {
+                    topic = key;
                     break;
                 }
             }
 
-            const responses = aiResponses[key];
+            const responses = aiBrain.topics[topic].responses || aiBrain.default;
             const response = responses[Math.floor(Math.random() * responses.length)]
-                .replace('{name}', userName);
+                .replace(/\$\{userName\}/g, userName);
 
             setTimeout(() => {
-                typeMessage("ai", response);
-                speak(response);
-                suggestVideos(key);
-            }, 1000);
+                addAIMessage(response);
+                updateTerminal(topic);
+                updateVideos(topic);
+            }, 800);
         }
 
-        function typeMessage(sender, text) {
-            const messages = document.getElementById('chat-messages');
-            const messageDiv = document.createElement('div');
-            messageDiv.className = `message ${sender}-message`;
-            
-            messages.appendChild(messageDiv);
-            messages.scrollTop = messages.scrollHeight;
-
-            let i = 0;
-            const typeInterval = setInterval(() => {
-                if (i < text.length) {
-                    messageDiv.textContent += text.charAt(i);
-                    i++;
-                } else {
-                    clearInterval(typeInterval);
-                }
-            }, 30);
-        }
-
-        function speak(text) {
+        function speakText(text) {
             const utterance = new SpeechSynthesisUtterance(text);
-            utterance.rate = 0.9;
+            utterance.rate = 0.95;
             utterance.pitch = 0.9;
+            utterance.volume = 0.8;
             utterance.lang = 'hi-IN';
             speechSynthesis.speak(utterance);
         }
 
-        function askAI(topic) {
-            document.getElementById('chat-input').value = topic;
-            sendMessage();
+        // ================= TERMINAL UPDATE =================
+        function updateTerminal(topic) {
+            const terminal = document.getElementById('terminal');
+            const commands = {
+                'hacking': 'aitzaz@hackersuite:~$ sqlmap -u "http://target.com/login.php?id=1" --dbs\n[+] 3 DBs found\n[*] users table: admin:password123',
+                'python': 'aitzaz@hackersuite:~$ python3 portscanner.py 192.168.1.1\n[+] Port 80: Apache 2.4.41 OPEN\n[+] Port 22: SSH OPEN',
+                default: 'aitzaz@hackersuite:~$ whoami\naitzaz\naitzaz@hackersuite:~$ '
+            };
+            terminal.textContent = commands[topic] || commands.default;
         }
 
-        function suggestVideos(topic) {
-            const videoGrid = document.getElementById('video-grid');
+        // ================= VIDEO RECOMMENDATIONS =================
+        function updateVideos(topic) {
             const videos = {
-                'ethical hacking': [
-                    { title: 'Ethical Hacking Tutorial', id: 'dQw4w9WgXcQ', channel: 'NetworkChuck' },
-                    { title: 'SQL Injection Explained', id: 'example1', channel: 'LiveOverflow' }
+                'hacking': [
+                    { title: 'Ethical Hacking Complete Course', channel: 'NetworkChuck', id: 'dQw4w9WgXcQ' },
+                    { title: 'Burp Suite Tutorial', channel: 'STÖK', id: 'abc123' }
                 ],
                 'python': [
-                    { title: 'Python for Beginners', id: 'example2', channel: 'freeCodeCamp' },
-                    { title: 'Python Hacking Tools', id: 'example3', channel: 'NetworkChuck' }
+                    { title: 'Python for Ethical Hackers', channel: 'The Cyber Mentor', id: 'xyz789' },
+                    { title: 'Automate Hacking with Python', channel: 'NetworkChuck', id: 'def456' }
                 ],
                 default: [
-                    { title: 'Cybersecurity Basics', id: 'example4', channel: 'Hak5' }
+                    { title: 'Cybersecurity Roadmap 2024', channel: 'David Bombal', id: 'ghi012' }
                 ]
             };
 
-            const suggestedVideos = videos[topic] || videos.default;
-            videoGrid.innerHTML = suggestedVideos.map(video => `
-                <div class="video-card">
-                    <iframe src="https://www.youtube.com/embed/${video.id}" allowfullscreen></iframe>
-                    <div class="video-info">
-                        <h4>${video.title}</h4>
-                        <p>${video.channel}</p>
-                    </div>
-                </div>
-            `).join('');
+            const videoGrid = document.getElementById('video-grid');
+            videoGrid.innerHTML = (videos[topic] || videos.default).map(v => 
+                `<div class="video-item">
+                    <strong>${v.title}</strong><br>
+                    <small>${v.channel}</small>
+                </div>`
+            ).join('');
         }
 
-        // Skill cards click handlers already in HTML onclick
+        function updateStatus(status) {
+            const indicator = document.getElementById('status-indicator');
+            const statusText = document.getElementById('greeting-text');
+            if (status === 'online') {
+                document.querySelector('.chat-header').classList.add('status-online');
+                statusText.textContent = `${userName ? `Hi ${userName}, ` : ''}Ready to hack ethically!`;
+            }
+        }
+
+        // ================= INIT =================
+        window.addEventListener('load', () => {
+            initMatrix();
+            initSpeech();
+            
+            // Welcome voice
+            setTimeout(() => {
+                speakText('Welcome hacker… tumhara naam kya hai?');
+                typeMessage('ai-message', '🎤 Welcome hacker… tumhara naam kya hai?\n\nVoice recorder use karo ya type karo!');
+            }, 1000);
+        });
+
+        // Prevent context menu & selection
+        document.addEventListener('contextmenu', e => e.preventDefault());
+        document.addEventListener('selectstart', e => e.preventDefault());
     </script>
 </body>
 </html>
